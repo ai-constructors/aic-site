@@ -12,6 +12,9 @@ const PLAT = `<div class="ala plat">◆ Platform only — internal operations, n
 /* Finance is the core the whole platform reports into — never à la carte */
 const CORE = `<div class="ala core">◆ Core of the platform — every other module reports into it</div>`;
 const CORE_DOCS = `<div class="ala core">◆ Core of the platform — the library every module files into</div>`;
+// 31gi (2026-11-29): neutral badge for modules with no commercial ruling yet (Recruiting, Compliance, Training,
+// Teach Jeeves). Says only that they are in Jeeves -- NOT a la carte, NOT platform-only. Mark to rule.
+const INCL = `<div class="ala plat">◆ Part of the Jeeves platform</div>`;
 
 /* ---------- miniaturized "first screen" of the Meet module, AIC-branded ---------- */
 const MEET_PREVIEW = `
@@ -70,7 +73,7 @@ const MEET_PREVIEW = `
 
 /* ---------- LEVEL 2: the conference contact board, with a working tier selector ----------
    All people, companies and projects below are FICTITIOUS sample data. ---------- */
-const MEET_DRILL_FW = `<span class="eyebrow">Meet</span>
+const MEET_DRILL_FW = `<span class="eyebrow">Networking</span>
 <h2>Build Fort Worth <span class="cu">Construction Expo 2026.</span></h2>
 <p>25 contacts captured on the floor, deduped against your CRM, and tiered by who's worth your time.</p>
 ${ALA}
@@ -138,7 +141,7 @@ ${ALA}
 </div>`;
 
 /* ---------- LEVEL 3: the dossier — scrollable, to show depth. FICTITIOUS. ---------- */
-const MEET_DOSSIER = `<span class="eyebrow">Meet · Dossier</span>
+const MEET_DOSSIER = `<span class="eyebrow">Networking · Dossier</span>
 <h2>The homework, <span class="cu">already done.</span></h2>
 <p>Every Tier 1 name comes with a compiled dossier — who they are, what they're building, and what to open with. Scroll it.</p>
 ${ALA}
@@ -223,7 +226,7 @@ const TODO_PREVIEW = `
 
       <div class="td-row"><span class="td-ck"></span><div class="td-b">
         <div class="td-t">Contact Tier 1: Mike Springer</div>
-        <div class="td-m"><span class="td-src">Meet</span><span class="td-due over">Overdue · Aug 6</span></div>
+        <div class="td-m"><span class="td-src">Networking</span><span class="td-due over">Overdue · Aug 6</span></div>
       </div><span class="td-act">Open</span></div>
 
       <div class="td-row"><span class="td-ck"></span><div class="td-b">
@@ -296,7 +299,7 @@ const RECPT_PREVIEW = `
 </div>`;
 
 /* what the capture turns into — the point of the module */
-const RECPT_RESULT = `<span class="eyebrow">Recpt</span>
+const RECPT_RESULT = `<span class="eyebrow">Receipts</span>
 <h2>One photo in. <span class="cu">A coded transaction out.</span></h2>
 <p>That's the whole loop — snapped at the gate, coded to the job before the truck is unloaded. No envelope of receipts at month-end.</p>
 ${ALA}
@@ -971,7 +974,7 @@ function INSPECT_PREVIEW(){
    '<div class="mp-hd-ic"><i>&#128101;</i><i>&#9673;</i><i>&#128247;</i><i>i</i><i>&#8645;</i><i>&#9790;</i></div></div>'+
   '<div class="mp-body">'+
     '<div class="ins-bar"><div class="ins-bl"><div class="ins-av">F</div>'+
-      '<div><div class="ins-t">Field Walk</div><div class="ins-s">&rarr; Franklin intake</div></div></div>'+
+      '<div><div class="ins-t">Field Walk</div><div class="ins-s">&rarr; PreCon intake</div></div></div>'+
       '<div class="ins-br"><span class="ins-saved">&#10003; Saved</span>'+
       '<button class="ins-menu" data-ins="menu">Actions &#9662;</button></div></div>'+
     (INS.menu?'<div class="ins-drop">'+
@@ -1101,7 +1104,7 @@ function PM_LIST(){
   '<div class="mp"><div class="mp-hd"><div class="mp-logo">AIC</div>'+
    '<div class="mp-hd-ic"><i>&#128101;</i><i>&#9673;</i><i>&#128247;</i><i>i</i><i>&#8645;</i><i>&#9790;</i></div></div>'+
   '<div class="mp-body">'+
-   '<div class="pm-hd"><div><div class="t">PM &middot; Virgil</div><div class="s">Award through closeout</div></div></div>'+
+   '<div class="pm-hd"><div><div class="t">PM</div><div class="s">Award through closeout</div></div></div>'+
    '<div class="pm-lh"><span class="h">Projects</span><span class="c">'+PM_ROWS.filter(function(r){return !r[8];}).length+' projects &middot; 4 added scopes</span></div>'+
    '<div class="pm-sub">Want to see every section fully populated with realistic data? '+
     '<button class="pm-view" data-pm="proj">View sample project &rarr;</button></div>'+
@@ -1258,7 +1261,7 @@ function PM_PROJECT(){
     ['Warranty','Starts at final closeout']];
   const t=function(h,r){return '<table class="pmt"><thead><tr>'+h.map(function(x){return '<th>'+x+'</th>';}).join('')+
     '</tr></thead><tbody>'+r.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';};
-  return '<span class="eyebrow">PM &middot; Virgil</span><h2>Every awarded job, <span class="cu">tracked start to close.</span></h2>'+
+  return '<span class="eyebrow">PM</span><h2>Every awarded job, <span class="cu">tracked start to close.</span></h2>'+
   '<p>Award through closeout in one record — schedule, subs, change events, billings, safety and the ledger all hanging off the same project.</p>'+ALA+
   '<div class="mp-cap"><span class="l">Sample project · fully populated</span><span class="r">Scrollable · fictitious</span></div>'+
   '<div class="mp"><div class="mp-hd"><div class="mp-logo">AIC</div>'+
@@ -1422,7 +1425,7 @@ function SCHED_UI(ns, rows, months, mi, meta){
   unsched;
 }
 
-/* ================= PO — Renfield. Basic purchase-order app. Platform only. ================= */
+/* ================= PO — Purchasing. Basic purchase-order app. Platform only. ================= */
 const PO = { tab:'create', tier:1, target:0, lines:[
   {d:'3/4" minus crushed rock', q:42, u:'TON', p:28.50, c:'31 23 23', k:'Material'},
   {d:'Rebar #4 x 20ft', q:180, u:'EA', p:14.20, c:'03 21 00', k:'Material'},
@@ -1516,7 +1519,7 @@ function PO_PREVIEW(){
   '<div class="mp"><div class="mp-hd"><div class="mp-logo">AIC</div>'+
    '<div class="mp-hd-ic"><i>&#128101;</i><i>&#9673;</i><i>&#128247;</i><i>i</i><i>&#8645;</i><i>&#9790;</i></div></div>'+
   '<div class="mp-body">'+
-   '<div class="po-hd"><div><div class="t">Renfield</div><div class="s">Procurement &middot; serves the estimating desk &middot; C001-DEMO</div></div>'+
+   '<div class="po-hd"><div><div class="t">Purchasing</div><div class="s">Procurement &middot; serves the estimating desk &middot; C001-DEMO</div></div>'+
     '<div class="po-hr"><span class="po-stage">Stage 1</span><span class="po-gear">&#9881;</span></div></div>'+
    '<div class="po-tabs">'+tabs.map(function(t){return '<button class="po-tab'+(PO.tab===t[0]?' on':'')+'" data-po="tab:'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>'+
    (PO.tab==='create'?PO_CREATE():(PO.tab==='receipt'?PO_RECEIPT():PO_OPENLIST()))+
@@ -1524,7 +1527,7 @@ function PO_PREVIEW(){
 }
 function renderPO(){
   const a=AGENT_PITCH.po;
-  setWork('<span class="eyebrow">PO</span><h2>'+a.h+'</h2><p>'+a.p+'</p>'+PLAT+PO_PREVIEW(),'Agents & Skills · PO');
+  setWork('<span class="eyebrow">Purchasing</span><h2>'+a.h+'</h2><p>'+a.p+'</p>'+PLAT+PO_PREVIEW(),'Agents & Skills · Purchasing');
 }
 
 /* ================= FINANCE — business health, ~$5M contractor. FICTITIOUS. ================= */
@@ -2010,17 +2013,45 @@ const SOON = (n)=>`<div class="mp-soon"><div class="t">Module preview — next u
 <div class="d">The ${n} screen drops in here the same way Meet's does. Meet is wired as the working example so you can judge the pattern first.</div></div>`;
 
 const AGENT_PITCH = {
-  meet:    { n:'Meet',    h:`Every relationship, <span class="cu">one board.</span>`, p:`Every contact from every conference and plan room lands in one place — Jeeves reminds you who to follow up with and when.`, prev:MEET_PREVIEW },
+  meet:    { n:'Networking',    h:`Every relationship, <span class="cu">one board.</span>`, p:`Capture the people you meet — business cards, events, calls — and Jeeves builds a profile on each, gathers event intelligence before you go, and reminds you who to follow up with and when. Your company's view of each relationship stays inside your company.`, prev:MEET_PREVIEW },
   todo:    { n:'To-Do',   h:`Nothing falls through <span class="cu">the cracks.</span>`, p:`Every task an agent is waiting on you for shows up here — assign it, accept it, or verify it's done. To-Do is how the platform's agents hand work to your team and prove it got done, so it runs inside the platform rather than on its own.`, ala:PLAT, prev:TODO_PREVIEW },
-  recpt:   { n:'Recpt',   h:`Receipts, filed <span class="cu">before you're back in the truck.</span>`, p:`Snap a photo in the field, say what it's for, and Jeeves codes it to the right job and cost code automatically.`, prev:RECPT_PREVIEW },
+  recpt:   { n:'Receipts',   h:`Receipts, filed <span class="cu">before you're back in the truck.</span>`, p:`Snap a photo in the field, say what it's for, and Jeeves codes it to the right job and cost code automatically.`, prev:RECPT_PREVIEW, ala:PLAT },
   decide:  { n:'Decide',  h:`Every bid, <span class="cu">scored and ready.</span>`, p:`Every solicitation that lands in your estimating inbox, triaged and waiting on one call from you. Say go and it hands straight to PreCon.`, custom:'decide' },
   precon:  { n:'PreCon',  h:`Every award, <span class="cu">straight to issued documents.</span>`, p:`Every GO decision drops into a working folder — intake memo, drawings, subcontractor quotes, and a WBS build-out that turns into your estimate, schedule and proposal. One workspace, start to submittal.`, custom:'precon' },
   inspect: { n:'Inspect', h:`Job walks, <span class="cu">captured hands-free.</span>`, p:`A phone app on the jobsite and the same form in the office — classify the project, capture findings by voice or photo, and let the write-up generate itself. Several walks per project is the normal case, not the exception.`, custom:'inspect' },
   safety:  { n:'Safety',  h:`Every hazard, <span class="cu">caught before it costs you.</span>`, p:`Accident prevention programs, job and activity hazard analyses, daily pre-task plans, training tracking and site audits — one record for every crew, every job, every day.`, custom:'safety' },
   pm:      { n:'PM',      h:`Every awarded job, <span class="cu">tracked start to close.</span>`, p:`Award through closeout in one record — schedule, subs, change events, billings, safety and the ledger all hanging off the same project.`, custom:'pm' },
-  po:      { n:'PO',      h:`Purchasing, <span class="cu">without the paper chase.</span>`, p:`A plain purchase-order app — raise the PO, pick the cost target, log the receipt against it. Every commitment posts to the job the moment it is raised, so the cost report is never waiting on month-end.`, custom:'po', ala:PLAT },
+  po:      { n:'Purchasing',      h:`Purchasing, <span class="cu">without the paper chase.</span>`, p:`A plain purchase-order app — raise the PO, pick the cost target, log the receipt against it. Every commitment posts to the job the moment it is raised, so the cost report is never waiting on month-end.`, custom:'po', ala:PLAT },
   finance: { n:'Finance', h:`The numbers your controller <span class="cu">wishes updated themselves.</span>`, p:`This is the core of the platform, not an add-on — every estimate, receipt, purchase order and pay application lands here. P&L, cash flow, backlog, A/R and job-level margin, rolled up for the owner, the bank and the bonding agent as the work happens rather than at month-end.`, custom:'finance', ala:CORE },
   docs:    { n:'Docs',    h:`Your library — <span class="cu">everything, filed as it happens.</span>`, p:`Work packages, estimates, proposals, Go/No-Go scorecards, field reports, submittals, closeout packages and correspondence. Every module files into it automatically, each document keeping its revision history and the module that raised it.`, custom:'docs', ala:CORE_DOCS },
+  recruiting: { n:'Recruiting', h:`The right hire, <span class="cu">sorted to the top.</span>`, p:`Draft the posting, sort every applicant against what the role really needs, and draft each reply — so you review the strongest candidates first. Nobody is hired, turned down or contacted without a person's yes.`, ala:INCL,
+    prev:`<div class="ex-card" style="margin-top:18px"><h3>Field Superintendent — 23 applicants</h3><div class="ex-scores">
+<div class="ex-score"><span class="lbl">Strong match</span><span class="val good">5</span></div>
+<div class="ex-score"><span class="lbl">Possible</span><span class="val">9</span></div>
+<div class="ex-score"><span class="lbl">Not a fit for this role</span><span class="val">9</span></div>
+<div class="ex-score"><span class="lbl">Replies drafted</span><span class="val warn">23 · awaiting your yes</span></div></div>
+<div class="ex-note">Sorted against the role's must-haves. Every reply waits for a person before it goes out. Sample data — fictitious.</div></div>` },
+  compliance: { n:'Compliance', h:`Every required report, <span class="cu">before it holds up a payment.</span>`, p:`One list of every report you owe — prevailing-wage filings, certified payroll, agency payment audits and company filings. It shows what is due, who owns it and what will stop a payment if it is missed, and reminds the owner in the Jeeves chat until the filing is confirmed. A person always files.`, ala:INCL,
+    prev:`<div class="ex-card" style="margin-top:18px"><h3>Due this month — Larkspur Building B</h3><div class="ex-scores">
+<div class="ex-score"><span class="lbl">Certified payroll · week 47</span><span class="val warn">Due Friday · Payroll</span></div>
+<div class="ex-score"><span class="lbl">Prevailing-wage intent</span><span class="val good">Filed · confirmed</span></div>
+<div class="ex-score"><span class="lbl">Agency payment audit</span><span class="val warn">2 items open · holds pay app 6</span></div>
+<div class="ex-score"><span class="lbl">Annual company filing</span><span class="val">Due Jan 15 · Admin</span></div></div>
+<div class="ex-note">Jeeves reminds each owner in chat until the filing is confirmed. Sample data — fictitious.</div></div>` },
+  training: { n:'Training', h:`Learn any screen <span class="cu">in a few minutes.</span>`, p:`Short lessons on every screen — a captioned clip, the steps and a few check questions. Ask Jeeves to walk you through it one step at a time, or practice on the real screens with an invented company, where nothing you do touches real records. Every lesson is open to everyone, whatever their job.`, ala:INCL,
+    prev:`<div class="ex-card" style="margin-top:18px"><h3>Lessons for your team</h3><div class="ex-scores">
+<div class="ex-score"><span class="lbl">Raise a purchase order</span><span class="val good">4 min · done</span></div>
+<div class="ex-score"><span class="lbl">Snap and file a receipt</span><span class="val good">2 min · done</span></div>
+<div class="ex-score"><span class="lbl">Write a daily pre-task plan</span><span class="val">5 min · next</span></div>
+<div class="ex-score"><span class="lbl">Practice company</span><span class="val">Open — nothing real is touched</span></div></div>
+<div class="ex-note">Clip, steps, check questions — or say "walk me through it" in the chat.</div></div>` },
+  teach: { n:'Teach Jeeves', h:`Show Jeeves once. <span class="cu">It does it from then on.</span>`, p:`Tap the ghost button beside the paperclip, name the task and press Record, then do it once. Jeeves walks the steps back and asks "Is this correct?" — on your yes, AIC builds the automation and a button for it appears right where you recorded it. It never records unless you turn it on, and never enters your password. Now in pilot.`, ala:INCL,
+    prev:`<div class="ex-card" style="margin-top:18px"><h3>Recorded: "File the weekly sub insurance check"</h3><div class="ex-scores">
+<div class="ex-score"><span class="lbl">Steps captured</span><span class="val">7</span></div>
+<div class="ex-score"><span class="lbl">Walk-back</span><span class="val good">"Is this correct?" — Yes</span></div>
+<div class="ex-score"><span class="lbl">Automation</span><span class="val warn">Being built by AIC</span></div>
+<div class="ex-score"><span class="lbl">Button</span><span class="val">Appears where you recorded it</span></div></div>
+<div class="ex-note">Recording only runs when you turn it on. Sample — fictitious.</div></div>` },
 };
 
 const EX_ESTIMATE = `<div class="ex-card"><h3>142 Elm St. — Tenant Improvement</h3>
@@ -2104,8 +2135,8 @@ function paint(){
   if (d.t==='agent')  paintAgent(d.k);
   else if (d.t==='decide'){ DEC.view=d.v; renderDecide(); }
   else if (d.t==='meet') setWork(d.v==='board'?MEET_DRILL_FW:MEET_DOSSIER,
-      d.v==='board'?'Meet · Build Fort Worth Expo 2026':'Meet · Dossier · Alan Whitcomb');
-  else if (d.t==='recpt') setWork(RECPT_RESULT,'Recpt · Coded & filed');
+      d.v==='board'?'Networking · Build Fort Worth Expo 2026':'Networking · Dossier · Alan Whitcomb');
+  else if (d.t==='recpt') setWork(RECPT_RESULT,'Receipts · Coded & filed');
   else if (d.t==='inspect') setWork(INSPECT_REPORT(),'Inspect · Field walk report');
   else if (d.t==='pm') setWork(PM_PROJECT(),'PM · Fairhaven Lift Station 2');
   else if (d.t==='docs') setWork(DOCS_VIEW(),'Docs · '+DOC_ITEMS[DOCS.open][0].replace(/&amp;/g,'&'));
@@ -2295,11 +2326,89 @@ function handleMessage(text){
     setWork(EX_GONOGO, 'Sample · Go/No-Go scorecard');
     addBubble(`Here's a sample Go/No-Go — scored and ready for your call.`);
   } else if (t.includes('walk me through')) {
-    addBubble(`Try asking things like "show me an example of an estimate," or click any module on the left to see what it does.`);
+    addBubble(`Ask me in plain words — "show me a Go / No-Go," "show me an estimate," "how does Safety work?" — or click any agent on the right. In the full product I can also walk you through any screen one step at a time.`);
+  } else if (t.includes('teach')) {
+    showAgent('teach');
+    addBubble(`Teach Jeeves: press the ghost button beside the paperclip, do the task once, and confirm the steps. AIC turns it into an automation. (Recording is off in this preview.)`);
+  } else if (t.includes('platform') || t.includes('which fits') || t.includes('fits us')) {
+    addBubble(PLAT_MSG);
+  } else if (t.includes('bug') || t.includes('broken') || t.includes('improve')) {
+    addBubble(BUG_MSG);
+  } else if (routeAgent(t)) {
+    /* routeAgent opened the agent and answered */
   } else {
     addBubble(LIMITED_MSG, 'limited');
   }
 }
+
+/* 31gi (2026-11-29): current Jeeves chat features, mirrored in the preview -- platform toggle, chat modes,
+   attachments, Teach Jeeves, Bugs & improvements, and plain-words routing to every agent. */
+const PLAT_INFO = {
+  AEC:'AEC — contractors and design consultants, design through warranty. This preview shows the AEC desks.',
+  CRE:'CRE — owners, developers and investors: sites, deals and the money behind the build.',
+  GOV:'GOV — government owners: federal, military, municipal and institutional programs.',
+  ORC:'ORC — owner’s representative consultants: the bridge from the owner to the build.'
+};
+const PLAT_MSG = `Jeeves comes in four platforms on one system: AEC for contractors and designers, CRE for owners, developers and investors, GOV for government owners, and ORC for owner's representatives. Tap one above to see who it is for. This preview shows the AEC desks.`;
+const BUG_MSG = `Spot something wrong? In Jeeves you just tell me in plain words. I log it on your Bugs & improvements board, AIC fixes it, and you watch it move from reported to fixed.`;
+const MODES = [
+  {ic:'⌨', n:'Type', d:'type and read'},
+  {ic:'🎤', n:'Talk-to-text', d:'talk, and I type it for you'},
+  {ic:'🔊', n:'Read aloud', d:'I read my answers aloud'},
+  {ic:'🎧', n:'Hands-free', d:'say "Hey Jeeves," talk, and I answer aloud — made for the truck and the jobsite'}
+];
+let modeIx = 0;
+const AGENT_WORDS = [
+  ['safety',['safety','hazard','aha','pre-task','pretask']],
+  ['compliance',['compliance','certified payroll','prevailing','filing']],
+  ['recruiting',['recruit','hire','hiring','applicant','candidate','job posting']],
+  ['meet',['network','contact','business card','conference','event','travel']],
+  ['pm',['project','closeout','change order','schedule']],
+  ['po',['purchase','purchasing','po ','vendor quote','order']],
+  ['inspect',['inspect','job walk','findings','site walk']],
+  ['training',['training','lesson','learn','practice']],
+  ['finance',['finance','cash','p&l','backlog','money']],
+  ['docs',['docs','document','library','file']],
+  ['todo',['to-do','todo','task','assign']],
+  ['precon',['precon','proposal','bid ']]
+];
+function routeAgent(t){
+  for (const [k,words] of AGENT_WORDS){
+    if (words.some(w=>t.includes(w))){
+      const a = AGENT_PITCH[k]; if (!a) continue;
+      document.querySelectorAll('.ag-row').forEach(r=>r.classList.toggle('active', r.dataset.agent===k));
+      showAgent(k);
+      addBubble(`That's ${a.n}. I've opened it on the right — in Jeeves you'd just ask, and ${a.n} does the work while a person makes the call.`);
+      return true;
+    }
+  }
+  return false;
+}
+document.querySelectorAll('.jw-scope .seg.plat span').forEach(function(sp){
+  sp.addEventListener('click', function(){
+    sp.parentNode.querySelectorAll('span').forEach(function(x){x.classList.remove('on');});
+    sp.classList.add('on');
+    engage(); addBubble(PLAT_INFO[sp.dataset.plat] + (sp.dataset.plat==='AEC' ? '' : ' Its own desks open in the full product.'));
+  });
+});
+(function(){
+  const m = document.getElementById('jwMode');
+  if (m) m.addEventListener('click', function(){
+    modeIx = (modeIx+1) % MODES.length; const md = MODES[modeIx];
+    m.textContent = md.ic; m.title = 'Chat mode: '+md.n+' — click to change (type · talk-to-text · read aloud · hands-free)';
+    engage(); addBubble('Chat mode: '+md.n+' — '+md.d+'. This preview stays text only.');
+  });
+  const bug = document.getElementById('jwBug');
+  if (bug) bug.addEventListener('click', function(){ engage(); addBubble(BUG_MSG); });
+  const at = document.getElementById('jwAttach');
+  if (at) at.addEventListener('click', function(){ engage(); addBubble('In Jeeves, attach drawings, photos or documents right here and I file them where they belong — the bid, the project or overhead. Attachments are off in this preview.'); });
+  const tj = document.getElementById('jwTeach');
+  if (tj) tj.addEventListener('click', function(){
+    document.querySelectorAll('.ag-row').forEach(r=>r.classList.toggle('active', r.dataset.agent==='teach'));
+    engage(); showAgent('teach');
+    addBubble('Teach Jeeves: name the task, press Record, do it once, and confirm the steps. AIC builds the automation. (Recording is off in this preview.)');
+  });
+})();
 
 chatForm.addEventListener('submit', (e)=>{
   e.preventDefault();

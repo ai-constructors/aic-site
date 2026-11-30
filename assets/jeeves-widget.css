@@ -988,3 +988,12 @@ table.rmeta{width:100%;border-collapse:collapse;font-size:8.5px;margin-bottom:8p
   border-top:1px solid #e6e9ed;padding:9px 22px 14px}
 @media(max-width:560px){.jwaha-title h2{font-size:14px}.jwaha-toprow{gap:10px}}
 @media(max-width:640px){.jw-scope .pmm-l{flex:0 0 64px;font-size:9px}}
+
+/* 31gi (2026-11-29): Agents & Skills groups, Pilot pill, four-platform toggle, chat input buttons */
+.jw-scope .ag-grp{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;color:var(--ink-soft);padding:9px 14px 5px;background:var(--oat-2);border-bottom:1px solid var(--line)}
+.jw-scope .ag-row .pill{display:inline-block;margin-left:6px;font-family:var(--mono);font-style:normal;font-size:8.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--copper);border:1px solid var(--copper-2);border-radius:10px;padding:0 6px;vertical-align:2px}
+.jw-scope .seg.plat span{cursor:pointer;padding:3px 7px}
+.jw-scope .seg.plat span:not(.on):hover{color:#fff}
+.jw-scope .jw-input .ib{width:26px;height:26px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:13px;background:transparent;border:1px solid var(--line);cursor:pointer}
+.jw-scope .jw-input .ib:hover{border-color:var(--copper-2)}
+.jw-scope .jw-input{gap:6px}

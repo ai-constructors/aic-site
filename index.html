@@ -282,12 +282,6 @@ footer{background:var(--ink);color:var(--paper);padding:54px 0 30px}
 .hero>.wrap{max-width:none;padding-left:clamp(14px,1.2vw,22px);padding-right:clamp(14px,1.2vw,22px)}
 @media(max-width:1040px){.hero>.wrap{max-width:1140px;padding-left:28px;padding-right:28px}}</style>
 </head><body>
-<!-- Instant Estimate promo bar — HIDDEN + DEACTIVATED 2026-08-11 at Mark's request. Restore by uncommenting.
-<div class="promo-bar"><div class="wrap promo-bar-inner">
-<span>Don't need a subscription? <strong>Get an instant AEC estimate for $18</strong> — no account required.</span>
-<a class="promo-cta" href="https://portal.ai-constructors.com" target="_blank" rel="noopener">Buy an Estimate →</a>
-</div></div>
--->
 
 <header><div class="wrap nav">
 <a class="brand" href="/">A<span class="i">I</span>C</a>
@@ -326,12 +320,12 @@ footer{background:var(--ink);color:var(--paper);padding:54px 0 30px}
         </div>
         <div class="jw-hd-r">
           <button class="hbtn" title="Restart">↻</button>
-          <button class="hbtn" title="Read aloud">🔊</button>
+          <button class="hbtn" id="jwMode" title="Chat mode: Type — click to change (type · talk-to-text · read aloud · hands-free)">⌨</button>
           <button class="hbtn" title="New">＋</button>
           <button class="hbtn" title="Menu">☰</button>
         </div>
         <div class="jw-hd-l2">
-          <div class="seg"><span class="on">AEC</span><span>CRE</span></div>
+          <div class="seg plat" role="group" aria-label="Platform"><span class="on" data-plat="AEC" title="AEC — contractors and design consultants, design through warranty">AEC</span><span data-plat="CRE" title="CRE — owners, developers and investors">CRE</span><span data-plat="GOV" title="GOV — government owners: federal, military, municipal and institutional">GOV</span><span data-plat="ORC" title="ORC — owner&#39;s representative consultants, the bridge from the owner to the build">ORC</span></div>
           <!-- Device toggle. Was two empty <span>s sharing one ::before rule, so both
                icons drew the same 9px square and neither had a title to hover. -->
           <div class="seg sm" role="group" aria-label="Preview device">
@@ -340,7 +334,7 @@ footer{background:var(--ink);color:var(--paper);padding:54px 0 30px}
           </div>
         </div>
         <div class="jw-hd-r2">
-          <button class="hbtn" title="Expand">↕</button>
+          <button class="hbtn" id="jwBug" title="Bugs &amp; improvements — tell Jeeves what to fix">🐞</button>
           <button class="hbtn amber" title="Alerts">🔔</button>
           <button class="hbtn amber" title="Theme">🌙</button>
           <button class="hbtn lang" title="Language">EN</button>
@@ -348,13 +342,15 @@ footer{background:var(--ink);color:var(--paper);padding:54px 0 30px}
       </div>
       <div class="col-chat-body" id="chatLog">
         <div class="jw-msg-lbl">Jeeves</div>
-        <div class="jw-bubble">Good morning. Say "Hey Jeeves" or just type — tell me what you need and I'll route it to the right agent and file it for the record.</div>
+        <div class="jw-bubble">Good morning. Ask me in plain words — type, talk, or go hands-free — and I'll get the right agent on it and file it for the record.</div>
         <button class="jw-chip" data-chip="Walk me through it">Walk me through it</button>
-        <button class="jw-chip" data-chip="Open the plan room">Open the plan room</button>
-        <button class="jw-chip" data-chip="Confirm my company profile">Confirm my company profile</button>
-        <button class="jw-chip" data-chip="Run the Go / No-Go">Run the Go / No-Go</button>
+        <button class="jw-chip" data-chip="Show me a Go / No-Go">Show me a Go / No-Go</button>
+        <button class="jw-chip" data-chip="Show me an estimate">Show me an estimate</button>
+        <button class="jw-chip" data-chip="Teach Jeeves a task">Teach Jeeves a task</button>
+        <button class="jw-chip" data-chip="Which platform fits us?">Which platform fits us?</button>
       </div>
       <form class="jw-input" id="chatForm">
+        <button type="button" class="ib" id="jwAttach" title="Attach files or photos" aria-label="Attach files or photos">📎</button><button type="button" class="ib" id="jwTeach" title="Teach Jeeves — record a task once" aria-label="Teach Jeeves">👻</button>
         <input id="chatInput" type="text" placeholder="Tell Jeeves what you need…" autocomplete="off">
         <button type="submit" class="send" aria-label="Send">➤</button>
       </form>
@@ -363,17 +359,25 @@ footer{background:var(--ink);color:var(--paper);padding:54px 0 30px}
     <div class="col-agents">
       <div class="ag-hd"><div class="t">Agents &amp; Skills</div><div class="s">Click or ask Jeeves</div></div>
       <div class="ag-list" id="agentList">
-        <button class="ag-row" data-agent="meet"><div class="ic">👥</div><div><div class="t2">Meet</div><div class="d2">Every contact you've crossed</div></div></button>
-        <button class="ag-row" data-agent="todo"><div class="ic">◇</div><div><div class="t2">To-Do</div><div class="d2">Assign, accept, verify</div></div></button>
-        <button class="ag-row" data-agent="recpt"><div class="ic">🧾</div><div><div class="t2">Recpt</div><div class="d2">Receipt capture</div></div></button>
+        <div class="ag-grp">Winning work</div>
         <button class="ag-row" data-agent="decide"><div class="ic">✅</div><div><div class="t2">Decide</div><div class="d2">Go/No-Go · bids awaiting your call</div></div></button>
-        <button class="ag-row" data-agent="precon"><div class="ic">📐</div><div><div class="t2">PreCon</div><div class="d2">Award to issued documents</div></div></button>
+        <button class="ag-row" data-agent="precon"><div class="ic">📐</div><div><div class="t2">PreCon</div><div class="d2">Go decision to a priced proposal</div></div></button>
+        <button class="ag-row" data-agent="meet"><div class="ic">👥</div><div><div class="t2">Networking</div><div class="d2">People, events &amp; travel</div></div></button>
+        <button class="ag-row" data-agent="recruiting"><div class="ic">🧑‍💼</div><div><div class="t2">Recruiting</div><div class="d2">Postings, applicants &amp; replies</div></div></button>
+        <div class="ag-grp">Building the work</div>
+        <button class="ag-row" data-agent="pm"><div class="ic">📊</div><div><div class="t2">PM</div><div class="d2">Projects · award to closeout</div></div></button>
+        <button class="ag-row" data-agent="po"><div class="ic">📝</div><div><div class="t2">Purchasing</div><div class="d2">POs, quotes &amp; what arrived</div></div></button>
+        <button class="ag-row" data-agent="recpt"><div class="ic">🧾</div><div><div class="t2">Receipts</div><div class="d2">Snap it in the field, filed to the job</div></div></button>
         <button class="ag-row" data-agent="inspect"><div class="ic">👁️</div><div><div class="t2">Inspect</div><div class="d2">Job walks &amp; findings</div></div></button>
         <button class="ag-row" data-agent="safety"><div class="ic">🦺</div><div><div class="t2">Safety</div><div class="d2">AHAs, pre-task plans &amp; audits</div></div></button>
-        <button class="ag-row" data-agent="pm"><div class="ic">📊</div><div><div class="t2">PM</div><div class="d2">Projects · award to closeout</div></div></button>
-        <button class="ag-row" data-agent="po"><div class="ic">📝</div><div><div class="t2">PO</div><div class="d2">Purchasing &amp; commitments</div></div></button>
+        <button class="ag-row" data-agent="compliance"><div class="ic">📋</div><div><div class="t2">Compliance</div><div class="d2">Every required report, on time</div></div></button>
+        <div class="ag-grp">Money &amp; the record</div>
         <button class="ag-row" data-agent="finance"><div class="ic">$</div><div><div class="t2">Finance</div><div class="d2">Business health (executive)</div></div></button>
-        <button class="ag-row" data-agent="docs"><div class="ic">📄</div><div><div class="t2">Docs</div><div class="d2">Go/No-Go &amp; bid documents</div></div></button>
+        <button class="ag-row" data-agent="docs"><div class="ic">📄</div><div><div class="t2">Docs</div><div class="d2">The library everything files into</div></div></button>
+        <button class="ag-row" data-agent="todo"><div class="ic">◇</div><div><div class="t2">To-Do</div><div class="d2">Assign, accept, verify</div></div></button>
+        <div class="ag-grp">Learning &amp; getting better</div>
+        <button class="ag-row" data-agent="training"><div class="ic">🎓</div><div><div class="t2">Training</div><div class="d2">Lessons, walk-throughs &amp; practice</div></div></button>
+        <button class="ag-row" data-agent="teach"><div class="ic">👻</div><div><div class="t2">Teach Jeeves<span class="pill">Pilot</span></div><div class="d2">Show a task once; it becomes an automation</div></div></button>
       </div>
     </div>
 
@@ -419,7 +423,7 @@ footer{background:var(--ink);color:var(--paper);padding:54px 0 30px}
 
 <section class="block"><div class="wrap reveal">
 <div class="block-head"><span class="sec-no">02 / From invitation to bid</span><h2>What goes in. What comes out.</h2>
-<p class="lead">Franklin watches the plan rooms you already use, reads each invitation the moment it posts, and turns a 150-page solicitation into decision-ready documents — with your team approving every call.</p></div>
+<p class="lead">PreCon watches the plan rooms you already use, reads each invitation the moment it posts, and turns a 150-page solicitation into decision-ready documents — with your team approving every call.</p></div>
 <div class="pipe">
 <div class="pipe-col">
 <div class="pipe-k">What goes in</div>
@@ -445,7 +449,7 @@ footer{background:var(--ink);color:var(--paper);padding:54px 0 30px}
 </div>
 </div>
 <div class="pipe-mid">
-<div class="pipe-agent"><b>Franklin</b>Preconstruction agent</div>
+<div class="pipe-agent"><b>PreCon</b>Preconstruction agent</div>
 <div class="pipe-arrow">→</div>
 <div class="pipe-agent" style="border-style:solid;border-color:var(--line);background:var(--card)">Human approves<br>every call</div>
 </div>
@@ -458,14 +462,14 @@ footer{background:var(--ink);color:var(--paper);padding:54px 0 30px}
 </div>
 </div>
 </div>
-<div class="pipe-note">These are real documents Franklin produces — <a href="docs/go-nogo.html">open the Go / No-Go report →</a></div>
+<div class="pipe-note">These are real documents PreCon produces — <a href="docs/go-nogo.html">open the Go / No-Go report →</a></div>
 </div></section>
 
 <section class="block"><div class="wrap reveal">
 <div class="block-head"><span class="sec-no">03 / What we deploy</span><h2>Five functions. One platform.</h2>
 <p class="lead">Take them as a platform, buy them as <a href="/services.html" style="color:var(--copper);border-bottom:1px solid rgba(181,85,47,.4)">à-la-carte modules</a>, or commission a <a href="/services.html#custom" style="color:var(--copper);border-bottom:1px solid rgba(181,85,47,.4)">custom AI system</a> of your own.</p></div>
 <div class="cards">
-<div class="card"><div class="k">PRECONSTRUCTION</div><h3>Franklin reads, screens, and bids.</h3><p>Franklin ingests incoming solicitations, runs Go/No-Go scoring, gathers documents, builds estimates and proposals, and drives bid packages to submittal — with your team approving every decision.</p></div>
+<div class="card"><div class="k">PRECONSTRUCTION</div><h3>PreCon reads, screens, and bids.</h3><p>PreCon ingests incoming solicitations, runs Go/No-Go scoring, gathers documents, builds estimates and proposals, and drives bid packages to submittal — with your team approving every decision.</p></div>
 <div class="card"><div class="k">BACK OFFICE</div><h3>The paperwork that eats your week.</h3><p>Accounting and administrative agents handle recurring reconciliation, tracking, and reporting. Active on the platform now.</p></div>
 <div class="card"><div class="k">FIELD &amp; PRODUCTION</div><h3>Capture the field by voice or photo.</h3><p>Log site conditions, inspections, and change events from the jobsite — hands-free — and route them straight into the project record. Active now.</p></div>
 <div class="card"><div class="k">BID INTELLIGENCE</div><h3>Every bid makes the next one sharper.</h3><p>Results feed a market-intelligence engine — competitor patterns, price-to-win, ROM calibration — that compounds with every project you run. In build.</p></div>
@@ -483,7 +487,7 @@ footer{background:var(--ink);color:var(--paper);padding:54px 0 30px}
 <div class="block-head"><span class="sec-no">05 / How the pilot works</span><h2>Three steps to live agents.</h2></div>
 <div class="steps">
 <div class="step"><div class="n">1</div><h3>Fit call</h3><p>A short conversation to confirm your trade, size, and workflows are a match for what's live today.</p></div>
-<div class="step"><div class="n">2</div><h3>Deploy Franklin</h3><p>We stand up your preconstruction agent against your real bid sources, with your team in the approval loop.</p></div>
+<div class="step"><div class="n">2</div><h3>Switch on PreCon</h3><p>We stand up your preconstruction agent against your real bid sources, with your team in the approval loop.</p></div>
 <div class="step"><div class="n">3</div><h3>Expand</h3><p>Add back-office, field, and intelligence agents as they ship — you help shape what gets built next.</p></div>
 </div>
 </div></section>
